@@ -195,7 +195,8 @@ class LinkGenerator implements LinkGeneratorInterface {
    */
   protected function doGenerate($generated_link, $attributes, $variables) {
     if (!($variables['text'] instanceof MarkupInterface)) {
-      $variables['text'] = Html::escape($variables['text']);
+      $text = $variables['text']->render();
+      $variables['text'] = Html::escape($text);
     }
     $attributes = new Attribute($attributes);
     // This is safe because Attribute does escaping and $variables['text'] is
